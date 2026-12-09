@@ -1,0 +1,75 @@
+# Pings IndexNow (Bing, Yandex and others) with the pages changed by a push to main,
+# once the GitHub Pages build for that commit has finished. The key file is public by design:
+# https://dino.game/957b00f0cfb3accee95457b5965906d0.txt
+name: IndexNow ping
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Ping every URL in sitemap.xml
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Wait for the Pages build of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            st="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.status' || true)"
+            sha="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit' || true)"
+            echo "pages build: $st $sha"
+            if [ "$sha" = "$GITHUB_SHA" ] && [ "$st" = "built" ]; then exit 0; fi
+            if [ "$sha" = "$GITHUB_SHA" ] && [ "$st" = "errored" ]; then echo "Pages build errored"; exit 1; fi
+            sleep 15
+          done
+          echo "Timed out waiting for the Pages build"; exit 1
+
+      - name: Ping IndexNow
+        env:
+          HOST: dino.game
+          KEY: 957b00f0cfb3accee95457b5965906d0
+          ALL: ${{ inputs.all }}
+        run: |
+          set -euo pipefail
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | sort -u > sitemap_urls.txt
+          if [ "$ALL" = "true" ] || ! git rev-parse -q --verify HEAD~1 >/dev/null; then
+            cp sitemap_urls.txt urls.txt
+          else
+            git diff --name-only HEAD~1 HEAD | while read -r f; do
+              case "$f" in
+                index.html) echo "https://$HOST/" ;;
+                */index.html) echo "https://$HOST/${f%index.html}" ;;
+                sitemap.xml) echo "https://$HOST/sitemap.xml" ;;
+              esac
+            done | sort -u > candidates.txt
+            echo "https://$HOST/sitemap.xml" >> sitemap_urls.txt
+            grep -Fx -f sitemap_urls.txt candidates.txt > urls.txt || true
+          fi
+          n="$(wc -l < urls.txt)"
+          echo "URLs to ping: $n"
+          [ "$n" -gt 0 ] || { echo "Nothing to ping"; exit 0; }
+          head -n 10000 urls.txt | jq -Rn --arg host "$HOST" --arg key "$KEY" \
+            '{host:$host, key:$key, keyLocation:("https://"+$host+"/"+$key+".txt"), urlList:[inputs]}' > payload.json
+          code="$(curl -sS -o resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)"
+          echo "IndexNow response: HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac

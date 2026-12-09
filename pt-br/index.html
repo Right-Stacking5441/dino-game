@@ -22,7 +22,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:locale:alternate" content="es_LA">
-  <meta property="og:site_name" content="dino.game">
+  <meta property="og:site_name" content="Dino Game">
   <meta property="og:title" content="Jogo do dinossauro: jogue com o T-Rex sem a internet cair">
   <meta property="og:description" content="Versão não oficial do T-Rex que aparece no Chrome quando a internet cai, agora em qualquer navegador. Aperte Espaço ou toque na tela para pular.">
   <meta property="og:url" content="https://dino.game/pt-br/">
@@ -37,121 +37,125 @@
   <meta name="twitter:image:alt" content="T-Rex pixelado pulando no deserto entre dois cactos, com um pterodáctilo à direita">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://dino.game/#website",
-        "name": "dino.game",
-        "url": "https://dino.game/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dino.game/#organization",
+      "name": "Dino Game",
+      "url": "https://dino.game/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dino.game/assets/icon-512.png",
+        "contentUrl": "https://dino.game/assets/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Dino Game logo: the pixel T-Rex"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://dino.game/pt-br/#webpage",
-        "name": "Jogo do dinossauro: jogue online com o T-Rex",
-        "url": "https://dino.game/pt-br/",
-        "inLanguage": "pt-BR",
-        "isPartOf": {
-          "@id": "https://dino.game/#website"
-        },
-        "description": "Jogo do dinossauro grátis no navegador, sem esperar a internet cair. Versão não oficial do T-Rex do Chrome. Sem cadastro."
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://dino.game/pt-br/#game",
-        "name": "Jogo do dinossauro",
-        "url": "https://dino.game/pt-br/",
-        "description": "Versão não oficial do T-Rex que aparece no Chrome quando a internet cai, agora em qualquer navegador. Aperte Espaço ou toque na tela para pular.",
-        "image": "https://dino.game/assets/share-1200x630-pt-br.png",
-        "screenshot": "https://dino.game/assets/share-1200x630-pt-br.png",
-        "applicationCategory": "GameApplication",
-        "playMode": "SinglePlayer",
-        "inLanguage": "pt-BR",
-        "gamePlatform": [
-          "Desktop Web",
-          "Mobile Web"
-        ],
-        "operatingSystem": "Any",
-        "isAccessibleForFree": true,
-        "publisher": {
-          "@type": "Organization",
-          "name": "dino.game"
-        },
-        "author": {
-          "@type": "Organization",
-          "name": "The Chromium Authors"
-        },
-        "sourceOrganization": {
-          "@type": "Organization",
-          "name": "The Chromium Authors"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://dino.game/pt-br/#faq",
-        "inLanguage": "pt-BR",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Qual é o nome desse jogo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ele tem vários nomes. No Brasil, muita gente chama de jogo do dino. Em inglês, ele aparece como dinosaur game, dino game, Chrome dino ou T-Rex runner, e também é conhecido como o jogo offline do Chrome. O personagem às vezes é chamado de Lonely T-Rex (o T-Rex solitário)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Onde mais dá para jogar?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Digite chrome://dino na barra de endereço do Chrome, ou espere a página de erro aparecer quando a internet cair e comece o jogo por lá. O endereço funciona mesmo quando você está online."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "O jogo tem fim?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Não. Não existe linha de chegada, e a partida só acaba quando você bate em alguma coisa. Talvez você já tenha ouvido falar dos “17 milhões de anos”: isso é uma referência ao tempo em que o T-Rex existiu, não um final de verdade. O único objetivo é bater o seu próprio recorde."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "O que acontece depois de 99.999?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "O contador passa para seis dígitos e a partida continua. Pelas nossas contas, com base no código do Chrome, chegar a 99.999 leva cerca de 90 minutos jogando sem bater. Nosso top 10 só aceita pontuações até 99.999."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Existe um recorde mundial oficial?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Que a gente saiba, não. O Google não publica ranking nem recorde oficial, e é fácil trapacear ou usar bots, então desconfie das pontuações enormes que circulam por aí."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Por que o notebook da escola ou do trabalho diz que o proprietário desativou o jogo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Alguns Chromebooks gerenciados escondem o jogo com uma política de administrador chamada AllowDinosaurEasterEgg. Isso só afeta a versão do jogo que vem no Chrome daquele aparelho. Este site continua funcionando num navegador comum."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Dá para ver o código-fonte do jogo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Dá. O jogo faz parte do projeto Chromium e usa a licença BSD de 3 cláusulas. O código atual, em TypeScript, fica em components/neterror/resources/dino_game/ no código-fonte do Chromium. A nossa adaptação e o texto completo da licença estão na página de licença."
-            }
-          }
-        ]
+      "sameAs": [
+        "https://www.reddit.com/user/dinodotgame"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dino.game/#website",
+      "name": "Dino Game",
+      "alternateName": "dino.game",
+      "url": "https://dino.game/",
+      "inLanguage": [
+        "en-GB",
+        "es",
+        "pt-BR"
+      ],
+      "publisher": {
+        "@id": "https://dino.game/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dino.game/pt-br/#webpage",
+      "name": "Jogo do dinossauro: jogue online com o T-Rex",
+      "url": "https://dino.game/pt-br/",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://dino.game/#website"
+      },
+      "description": "Jogo do dinossauro grátis no navegador, sem esperar a internet cair. Versão não oficial do T-Rex do Chrome. Sem cadastro.",
+      "primaryImageOfPage": {
+        "@id": "https://dino.game/pt-br/#primaryimage"
+      },
+      "image": {
+        "@id": "https://dino.game/pt-br/#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://dino.game/pt-br/#breadcrumb"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://dino.game/pt-br/#primaryimage",
+      "url": "https://dino.game/assets/share-1200x630-pt-br.png",
+      "contentUrl": "https://dino.game/assets/share-1200x630-pt-br.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "T-Rex pixelado pulando no deserto entre dois cactos, com um pterodáctilo à direita",
+      "creator": {
+        "@type": "Organization",
+        "name": "Hurrell Capital"
+      },
+      "creditText": "Hurrell Capital",
+      "copyrightNotice": "© Hurrell Capital"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://dino.game/pt-br/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dino Game",
+          "item": "https://dino.game/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Português (Brasil)",
+          "item": "https://dino.game/pt-br/"
+        }
+      ]
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://dino.game/pt-br/#game",
+      "name": "Jogo do dinossauro",
+      "url": "https://dino.game/pt-br/",
+      "description": "Versão não oficial do T-Rex que aparece no Chrome quando a internet cai, agora em qualquer navegador. Aperte Espaço ou toque na tela para pular.",
+      "image": "https://dino.game/assets/share-1200x630-pt-br.png",
+      "screenshot": "https://dino.game/assets/share-1200x630-pt-br.png",
+      "applicationCategory": "GameApplication",
+      "playMode": "SinglePlayer",
+      "inLanguage": "pt-BR",
+      "gamePlatform": [
+        "Desktop Web",
+        "Mobile Web"
+      ],
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@id": "https://dino.game/#organization"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "The Chromium Authors"
+      },
+      "sourceOrganization": {
+        "@type": "Organization",
+        "name": "The Chromium Authors"
+      }
+    }
+  ]
+}
   </script>
   <script type="application/json" id="ui-strings">
 {
@@ -375,8 +379,8 @@
   </footer>
 
   <div id="offline-resources">
-    <img id="offline-resources-1x" src="/assets/sprites/100-offline-sprite.png" alt="">
-    <img id="offline-resources-2x" src="/assets/sprites/200-offline-sprite.png" alt="">
+    <img id="offline-resources-1x" src="/assets/sprites/100-offline-sprite.png" alt="" width="1233" height="100">
+    <img id="offline-resources-2x" src="/assets/sprites/200-offline-sprite.png" alt="" width="2446" height="194">
     <template id="audio-resources">
       <audio id="offline-sound-press" src="/assets/sounds/button-press.mp3" preload="auto"></audio>
       <audio id="offline-sound-hit" src="/assets/sounds/hit.mp3" preload="auto"></audio>

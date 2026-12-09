@@ -21,7 +21,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="es_LA">
   <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:site_name" content="dino.game">
+  <meta property="og:site_name" content="Dino Game">
   <meta property="og:title" content="Dino Game: play the T-Rex game online">
   <meta property="og:description" content="An unofficial port of the dinosaur game from Chrome’s offline page. Press Space or tap to jump, and see how far you get.">
   <meta property="og:url" content="https://dino.game/">
@@ -36,124 +36,109 @@
   <meta name="twitter:image:alt" content="The T-Rex from the dino game, with the internet on">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://dino.game/#website",
-        "name": "dino.game",
-        "url": "https://dino.game/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dino.game/#organization",
+      "name": "Dino Game",
+      "url": "https://dino.game/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dino.game/assets/icon-512.png",
+        "contentUrl": "https://dino.game/assets/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Dino Game logo: the pixel T-Rex"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://dino.game/#webpage",
-        "name": "Dino Game: play the T-Rex game online",
-        "url": "https://dino.game/",
-        "isPartOf": {
-          "@id": "https://dino.game/#website"
-        },
-        "description": "An unofficial port of the dinosaur game from Chrome’s offline page. Play the T-Rex game in any browser, with no sign-up and nothing to install."
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://dino.game/#game",
-        "name": "Dinosaur Game",
-        "url": "https://dino.game/",
-        "description": "An unofficial port of the dinosaur game from Chrome’s offline page, built from the current Chromium code so it plays in any browser.",
-        "image": "https://dino.game/assets/share-1200x630-en.png",
-        "screenshot": "https://dino.game/assets/share-1200x630-en.png",
-        "applicationCategory": "GameApplication",
-        "playMode": "SinglePlayer",
-        "inLanguage": "en-GB",
-        "genre": [
-          "Endless runner",
-          "Arcade"
-        ],
-        "gamePlatform": [
-          "Desktop Web",
-          "Mobile Web"
-        ],
-        "operatingSystem": "Any",
-        "isAccessibleForFree": true,
-        "publisher": {
-          "@type": "Organization",
-          "name": "dino.game"
-        },
-        "author": {
-          "@type": "Organization",
-          "name": "The Chromium Authors"
-        },
-        "sourceOrganization": {
-          "@type": "Organization",
-          "name": "The Chromium Authors"
-        },
-        "copyrightNotice": "Game code, sprites and sounds © The Chromium Authors, used under the BSD 3-Clause licence."
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://dino.game/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the dinosaur game called?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It goes by a few names: the dinosaur game, the dino game, the Chrome dino, the T-Rex runner, or Chrome’s offline or “No internet” game. The character is sometimes called the Lonely T-Rex."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where else can I play it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Type chrome://dino into Chrome’s address bar, or wait for the “No internet” page and start the game there. The address works even when you’re online."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it ever end?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. There’s no finish line, and a run only ends when you hit something. The “17 million years” you may have heard about is a nod to how long the T-Rex was around, not a real ending. The only thing to beat is your own high score."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens after 99,999?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The counter goes to six digits and the run carries on. By our estimate from Chrome’s code, reaching 99,999 takes roughly 90 minutes of clean play. Our top 10 only takes scores up to 99,999."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is there an official world record?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not that we know of. Google doesn’t publish a leaderboard or an official record, and bots and cheats are easy, so treat huge scores you see online with caution."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does my school laptop say the owner turned off the dinosaur game?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Some managed Chromebooks hide the game with an admin policy called AllowDinosaurEasterEgg. That only affects Chrome’s own copy on that device. This site still works in a normal browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the game’s source code public?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The runner is part of the Chromium project, under the BSD 3-Clause licence. The current TypeScript code lives in components/neterror/resources/dino_game/ in the Chromium source tree. Our port and the full licence text are on the licence page."
-            }
-          }
-        ]
+      "sameAs": [
+        "https://www.reddit.com/user/dinodotgame"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dino.game/#website",
+      "name": "Dino Game",
+      "alternateName": "dino.game",
+      "url": "https://dino.game/",
+      "inLanguage": [
+        "en-GB",
+        "es",
+        "pt-BR"
+      ],
+      "publisher": {
+        "@id": "https://dino.game/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dino.game/#webpage",
+      "name": "Dino Game: play the T-Rex game online",
+      "url": "https://dino.game/",
+      "isPartOf": {
+        "@id": "https://dino.game/#website"
+      },
+      "description": "An unofficial port of the dinosaur game from Chrome’s offline page. Play the T-Rex game in any browser, with no sign-up and nothing to install.",
+      "inLanguage": "en-GB",
+      "primaryImageOfPage": {
+        "@id": "https://dino.game/#primaryimage"
+      },
+      "image": {
+        "@id": "https://dino.game/#primaryimage"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://dino.game/#primaryimage",
+      "url": "https://dino.game/assets/share-1200x630-en.png",
+      "contentUrl": "https://dino.game/assets/share-1200x630-en.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "The T-Rex from the dino game, with the internet on",
+      "creator": {
+        "@type": "Organization",
+        "name": "Hurrell Capital"
+      },
+      "creditText": "Hurrell Capital",
+      "copyrightNotice": "© Hurrell Capital"
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://dino.game/#game",
+      "name": "Dinosaur Game",
+      "url": "https://dino.game/",
+      "description": "An unofficial port of the dinosaur game from Chrome’s offline page, built from the current Chromium code so it plays in any browser.",
+      "image": "https://dino.game/assets/share-1200x630-en.png",
+      "screenshot": "https://dino.game/assets/share-1200x630-en.png",
+      "applicationCategory": "GameApplication",
+      "playMode": "SinglePlayer",
+      "inLanguage": "en-GB",
+      "genre": [
+        "Endless runner",
+        "Arcade"
+      ],
+      "gamePlatform": [
+        "Desktop Web",
+        "Mobile Web"
+      ],
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@id": "https://dino.game/#organization"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "The Chromium Authors"
+      },
+      "sourceOrganization": {
+        "@type": "Organization",
+        "name": "The Chromium Authors"
+      },
+      "copyrightNotice": "Game code, sprites and sounds © The Chromium Authors, used under the BSD 3-Clause licence."
+    }
+  ]
+}
   </script>
   <script src="/js/consent.js"></script>
 </head>
@@ -290,8 +275,8 @@
   </footer>
 
   <div id="offline-resources">
-    <img id="offline-resources-1x" src="/assets/sprites/100-offline-sprite.png" alt="">
-    <img id="offline-resources-2x" src="/assets/sprites/200-offline-sprite.png" alt="">
+    <img id="offline-resources-1x" src="/assets/sprites/100-offline-sprite.png" alt="" width="1233" height="100">
+    <img id="offline-resources-2x" src="/assets/sprites/200-offline-sprite.png" alt="" width="2446" height="194">
     <template id="audio-resources">
       <audio id="offline-sound-press" src="/assets/sounds/button-press.mp3" preload="auto"></audio>
       <audio id="offline-sound-hit" src="/assets/sounds/hit.mp3" preload="auto"></audio>
